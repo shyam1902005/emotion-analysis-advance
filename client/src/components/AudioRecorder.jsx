@@ -8,6 +8,7 @@
 import React, { useEffect, useRef, useState, useCallback } from "react";
 import { useAudioRecorder } from "../hooks/useAudioRecorder";
 import useEmotionStore from "../store/useEmotionStore";
+import WizardLoader from "./WizardLoader";
 
 function formatTime(seconds) {
   const m = Math.floor(seconds / 60).toString().padStart(2, "0");
@@ -264,23 +265,7 @@ export default function AudioRecorder() {
       {/* PROCESSING STATE (shared by both modes)            */}
       {/* ═══════════════════════════════════════════════════ */}
       {isProcessing && (
-        <div className="flex flex-col items-center gap-4 py-4 animate-fade-in">
-          <div
-            className="w-14 h-14 rounded-full flex items-center justify-center"
-            style={{
-              background: "linear-gradient(135deg, #5068f5, #a78bfa)",
-              animation: "spin 1.2s linear infinite",
-            }}
-          >
-            <span className="text-2xl">🧠</span>
-          </div>
-          <p className="font-semibold text-slate-200">Analyzing your audio...</p>
-          <div className="space-y-1 text-xs text-slate-500 text-center">
-            <p>📤 Sending to Google Speech-to-Text</p>
-            <p>🤖 Running Gemini emotion analysis</p>
-            <p>📊 Computing fusion scores</p>
-          </div>
-        </div>
+        <WizardLoader title="Analyzing your audio..." />
       )}
 
       {/* Error display */}

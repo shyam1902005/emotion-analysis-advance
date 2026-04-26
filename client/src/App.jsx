@@ -12,6 +12,7 @@ import LanguageSelector from "./components/LanguageSelector";
 import CameraPreview from "./components/CameraPreview";
 import AudioRecorder from "./components/AudioRecorder";
 import EmotionDashboard from "./components/EmotionDashboard";
+import WizardLoader from "./components/WizardLoader";
 
 export default function App() {
   const { step } = useEmotionStore();
@@ -71,26 +72,8 @@ function RecordingScreen() {
 
           {/* Processing overlay when waiting for API */}
           {isProcessing && (
-            <div className="mt-4 glass-card p-6 text-center animate-fade-in">
-              <div className="flex justify-center mb-4">
-                <div
-                  className="w-14 h-14 rounded-full flex items-center justify-center"
-                  style={{
-                    background: "linear-gradient(135deg, #5068f5, #a78bfa)",
-                    animation: "spin 1s linear infinite",
-                  }}
-                >
-                  <span className="text-2xl">🧠</span>
-                </div>
-              </div>
-              <p className="font-semibold text-slate-200 mb-1">
-                Analyzing your emotions...
-              </p>
-              <div className="space-y-1.5 text-xs text-slate-500">
-                <p>📤 Sending audio to Speech-to-Text</p>
-                <p>🤖 Running Gemini emotion analysis</p>
-                <p>📊 Computing fusion scores</p>
-              </div>
+            <div className="mt-4 glass-card p-6 animate-fade-in">
+              <WizardLoader title="Analyzing your emotions..." />
             </div>
           )}
         </div>

@@ -8,7 +8,6 @@
 import React, { useEffect, useRef, useState, useCallback } from "react";
 import { useAudioRecorder } from "../hooks/useAudioRecorder";
 import useEmotionStore from "../store/useEmotionStore";
-import WizardLoader from "./WizardLoader";
 
 function formatTime(seconds) {
   const m = Math.floor(seconds / 60).toString().padStart(2, "0");
@@ -262,12 +261,6 @@ export default function AudioRecorder() {
       )}
 
       {/* ═══════════════════════════════════════════════════ */}
-      {/* PROCESSING STATE (shared by both modes)            */}
-      {/* ═══════════════════════════════════════════════════ */}
-      {isProcessing && (
-        <WizardLoader title="Analyzing your audio..." />
-      )}
-
       {/* Error display */}
       {error && (
         <div className="mt-4 p-3 bg-red-500/15 border border-red-500/30 rounded-lg animate-fade-in">

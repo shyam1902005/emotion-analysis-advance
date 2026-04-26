@@ -36,6 +36,16 @@ export default function App() {
 function RecordingScreen() {
   const { isProcessing } = useEmotionStore();
 
+  if (isProcessing) {
+    return (
+      <div className="min-h-screen flex items-center justify-center p-6 animate-fade-in">
+        <div className="glass-card p-10 w-full max-w-md flex justify-center">
+          <WizardLoader title="Analyzing your emotions..." />
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen p-6 animate-fade-in">
       {/* Header */}
@@ -69,13 +79,6 @@ function RecordingScreen() {
         {/* Right: Audio recorder controls */}
         <div>
           <AudioRecorder />
-
-          {/* Processing overlay when waiting for API */}
-          {isProcessing && (
-            <div className="mt-4 glass-card p-6 animate-fade-in">
-              <WizardLoader title="Analyzing your emotions..." />
-            </div>
-          )}
         </div>
       </div>
     </div>

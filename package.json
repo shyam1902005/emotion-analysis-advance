@@ -1,0 +1,15 @@
+{
+  "name": "emotion-analyzer-root",
+  "version": "1.0.0",
+  "description": "Monorepo root for Multimodal Emotion Analyzer",
+  "private": true,
+  "scripts": {
+    "setup": "npm run setup:client && npm run setup:server && npm run download:models",
+    "setup:client": "cd client && npm install",
+    "setup:server": "cd server && npm install",
+    "download:models": "node scripts/download-models.js",
+    "dev:client": "cd client && npm run dev",
+    "dev:server": "cd server && npm run dev",
+    "build:client": "cd client && npm run build"
+  }
+}
